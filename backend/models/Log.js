@@ -1,31 +1,26 @@
 const mongoose = require('mongoose');
 
 const LogSchema = new mongoose.Schema({
-    timestamp: {
-        type: Date,
-        default: Date.now,
-    },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: false },
+    timestamp: { type: Date, default: Date.now },
     eventType: {
         type: String,
         required: true,
-        enum: ['shoulder_surfing_detected', 'app_opened', 'secure_mode_active', 'duress_alert', 'transaction_success', 'transaction_attempt'],
+        enum: ['shoulder_surfing', 'proximity_violation', 'tilt_anomaly', 'hesitation_alert', 'panic_trigger', 'auth_success']
     },
-    riskScore: {
-        type: Number,
-        required: false,
+    riskScore: { type: Number, required: true },
+    details: { type: String },
+    metadata: {
+        faceCount: Number,
+        proximity: String,
+        deviceTilt: Number,
+        isMobile: Boolean,
+        location: {
+            lat: Number,
+            lng: Number
+        }
     },
-    details: {
-        type: String,
-        required: false,
-    },
-    location: {
-        lat: Number,
-        lng: Number
-    },
-    isPanic: {
-        type: Boolean,
-        default: false
-    }
+    privacyLayerReached: { type: Number, enum: [1, 2, 3], default: 1 }
 });
 
 module.exports = mongoose.model('Log', LogSchema);
